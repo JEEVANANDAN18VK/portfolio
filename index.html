@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:Arial, Helvetica, sans-serif;
+}
+body{
+    background:#111827;
+    color:#e5e7eb;
+}
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#000000;
+    color:#ffffff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    z-index:1000;
+    border-bottom:1px solid #1f2937;
+}
+.logo{
+    font-size:26px;
+    font-weight:bold;
+}
+.menu a{
+    color:#d1d5db;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:14px;
+    transition:0.3s;
+}
+.menu a:hover{
+    color:#f59e0b;
+}
+section{
+    padding:110px 60px 60px;
+}
+.section-box{
+    background:#1f2937;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    border:1px solid #374151;
+}
+h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#f9fafb;
+}
+.profile-container{
+    display:flex;
+    gap:40px;
+    align-items:flex-start; 
+    flex-wrap:wrap;
+}
+.profile-text{
+    flex:1;
+    padding-top:5px;
+}
+.profile-text h3{
+    margin-bottom:12px;
+    font-size:24px;
+    color:#f59e0b;
+}
+.profile-text p{
+    font-size:22px;      
+    line-height:1.8;    
+}
+.profile-img img{
+    width:260px;
+    border-radius:20px;
+    border:3px solid #f59e0b;
+}
+.project{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:40px;
+    margin-bottom:30px;
+    padding:25px;
+    border-radius:15px;
+    background:#111827;
+    box-shadow:0 5px 20px rgba(0,0,0,0.6);
+    border:1px solid #374151;
+    flex-wrap:wrap;
+    transition:0.3s;
+}
+.project:hover{
+    transform:translateY(-5px);
+}
+.project-text{
+    flex:1;
+    min-width:20px;
+}
+.project img{
+    width:260px;
+    height:170px;
+    object-fit:cover;
+    border-radius:12px;
+}
+.project:first-child .project-text h3{
+    margin-top:-10px;
+}
+.project:first-child .project-text p{
+    font-size:20px;
+    line-height:1.9;
+}
+.skills-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:flex-start;
+    direction:rtl;
+}
+.skill{
+    direction:ltr;
+    background:#111827;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.6);
+    border:1px solid #374151;
+    transition:0.3s;
+    cursor:pointer;
+    width:140px;
+    min-height:150px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+.skills-wrapper{
+    overflow:hidden;
+    position:relative;
+}
+.skills-grid{
+    display:flex;
+    gap:20px;
+    width:max-content;
+    animation:scrollLeft 20s linear infinite;
+}
+.skills-wrapper:hover .skills-grid{
+    animation-play-state:paused;
+}
+@keyframes scrollLeft{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-50%);
+    }
+}
+.skill:hover{
+    transform:translateY(-6px) scale(1.05);
+    border-color:#f59e0b;
+}
+.skill img{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+    display:block;
+}
+.skills-wrapper{
+    overflow:hidden;
+    width:100%;
+}
+.skills-grid{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:20px;
+    width:max-content;
+    animation:skillScroll 25s linear infinite;
+}
+.skills-wrapper:hover .skills-grid{
+    animation-play-state:paused;
+}
+@keyframes skillScroll{
+    from{
+        transform:translateX(-50%);
+    }
+    to{
+        transform:translateX(0);
+    }
+}
+.cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+.cert{
+    background:#111827;
+    padding:15px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.6);
+    border:1px solid #374151;
+    transition:0.3s;
+}
+.cert:hover{
+    transform:translateY(-5px);
+    border-color:#f59e0b;
+}
+.cert img{
+    width:100%;
+    border-radius:10px;
+}
+.contact-box{
+    text-align:center;
+    line-height:2;
+}
+.contact-box a{
+    color:#60a5fa;
+    text-decoration:none;
+}
+.contact-box a:hover{
+    color:#f59e0b;
+}
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        gap:10px;
+    }
+}
+.resume-btn{
+    background:#f59e0b;
+    color:#000 !important;
+    padding:8px 16px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.resume-btn:hover{
+    background:#fbbf24;
+    color:#000 !important;
+}
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">Jeevanandan P</div>
+    <div class="menu">
+        <a href="#profile">Profile</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skill</a>
+        <a href="#certificates">Certificate</a>
+        <a href="#contact">ContactMe</a>
+    </div>
+</nav>
+</body>
+</html>
+<nav>
+    <div class="logo">Jeevanandan P</div>
+    <div class="menu">
+        <a href="#profile">Profile</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skill</a>
+        <a href="#certificates">Certificate</a>
+        <a href="#contact">ContactMe</a>
+        <a href="JEEVA RESUME (1).docx" download class="resume-btn">Resume</a>
+    </div>
+</nav>
+<section id="profile">
+<div class="section-box">
+<h2>Profile</h2>
+<div class="profile-container">
+    <div class="profile-text">
+        <h3>About Me</h3>
+        <p>
+I am Jeevanandan P, currently pursuing my undergraduate degree at K.S.Rangasamy College of Technology, Tiruchengode. I have maintained a CGPA of 7.50 up to the 5th semester.
+I am passionate about web development and have hands-on experience in HTML, CSS, and JavaScript. I also have programming knowledge in <strong>C, Java, and Python</strong>.
+I enjoy building responsive and user-friendly web applications and continuously work on improving my technical and problem-solving skills through real-time projects. I am a quick learner, self-motivated individual, and eager to start my career in the IT industry.
+</p>
+    </div>
+
+    <div class="profile-img">
+        <img src="./jeeva.jpg">
+    </div>
+</div>
+
+</div>
+</section>
+<section id="projects">
+<div class="section-box">
+<h2>Projects</h2>
+<div class="project">
+    <div class="project-text">
+        <h3>Grocery Store</h3>
+        <p>
+Welcome to our Grocery Store, your one-stop destination for fresh and high-quality everyday essentials. We carefully source farm-fresh fruits, vegetables, dairy products, snacks, and household items to ensure the best quality for our customers. Our platform is designed for easy browsing, secure ordering, and fast delivery, making grocery shopping simple and convenient. We are committed to providing great value, reliable service, and complete customer satisfaction.
+        </p>
+    </div>
+    <img src="./Grocery-Store.jpg">
+</div>
+<div class="project">
+    <img src="./RPA.jpg">
+    <div class="project-text">
+        <h3>Academic Performance Reflection System (RPA)</h3>
+<p>
+The Academic Performance Reflection System (RPA) is an automation solution developed using UiPath to monitor and analyze student academic performance efficiently. The system collects student marks data, processes it automatically, and generates detailed performance reports. These reports are then securely sent to parents via email, reducing manual workload for faculty and improving communication transparency. This project demonstrates my skills in robotic process automation, data handling, workflow design, and real-time notification systems.
+</p>    </div>
+</div>
+</section>
+<section id="skills">
+<div class="section-box">
+<h2>Skills </h2>
+<div class="skills-wrapper">
+    <div class="skills-grid">
+        <div class="skill"><img src="html.png"><p>HTML</p></div>
+        <div class="skill"><img src="css.jpg"><p>CSS</p></div>
+        <div class="skill"><img src="javaScript img.png"><p>JavaScript</p></div>
+        <div class="skill"><img src="react.png"><p>React</p></div>
+        <div class="skill"><img src="python.png"><p>Python</p></div>
+        <div class="skill"><img src="java.png"><p>Java</p></div>
+        <div class="skill"><img src="mysql.png"><p>MySQL</p></div>
+        <div class="skill"><img src="git.png"><p>Git</p></div>
+        <div class="skill"><img src="bootstrap.jpg"><p>Bootstrap</p></div>
+        <div class="skill"><img src="node.png"><p>Node</p></div>
+        <div class="skill"><img src="html.png"><p>HTML</p></div>
+        <div class="skill"><img src="css.jpg"><p>CSS</p></div>
+        <div class="skill"><img src="javaScript img.png"><p>JavaScript</p></div>
+        <div class="skill"><img src="react.png"><p>React</p></div>
+        <div class="skill"><img src="python.png"><p>Python</p></div>
+        <div class="skill"><img src="java.png"><p>Java</p></div>
+        <div class="skill"><img src="mysql.png"><p>MySQL</p></div>
+        <div class="skill"><img src="git.png"><p>Git</p></div>
+        <div class="skill"><img src="bootstrap.jpg"><p>Bootstrap</p></div>
+        <div class="skill"><img src="node.png"><p>Node</p></div>
+
+    </div>
+</div>
+</div><div class="skills-grid"></div><div class="skills-wrapper">
+<div class="skills-grid"></div></div>
+</section>
+<section id="certificates">
+<div class="section-box">
+<h2>Certificates </h2>
+<div class="cert-grid">
+    <div class="cert"><img src="nptel1.jpg"><h3>Design & Implementation of Human-Computer Interface - IIT  2024</h3><p></p></div>
+    <div class="cert"><img src="nptel2.jpg"><h3>Privacy and Security in Online Social Media - IIT	2025</h3><p></p></div>
+    <div class="cert"><img src="uipath.jpg"><h3>UiPath Automation Explorer for Students</h3></div>
+    <div class="cert"><img src="infosys.jpg"><h3>Basic Relational Database design</h3></div>
+</div>
+</div>
+</section>
+<section id="contact">
+<div class="section-box contact-box">
+<h2>Contact Me</h2>
+<p>📞 Phone: +91 8072720250</p>
+<p>📧 Email: <a href="mailto:yourmail@gmail.com">jeevanandan18vk@gmail.com</a></p>
+<p>🔗 <a href="https://www.linkedin.com/in/jeevanandan-p-792559292/">LinkedIn</a></p>
+<p>💻 <a href="https://github.com/JEEVANANDAN18VK">GitHub</a></p>
+<p>🧠 <a href="https://leetcode.com/u/JEEVANANDAN18VK/">LeetCode</a></p>
+</div>
+</section>
+</body>
+</html>
